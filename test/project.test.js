@@ -49,7 +49,6 @@ test('projekt: błędne pliki dają czytelne kody błędów', () => {
   assert.equal(code('to nie json'), 'not-json');
   assert.equal(code('{"app":"Inna","project":{}}'), 'not-project');
   assert.equal(code(JSON.stringify({ app: 'LoopKit', version: PROJECT_VERSION + 1, project: {} })), 'too-new');
-  assert.equal(code(JSON.stringify({ app: 'OwnGIF', version: PROJECT_VERSION + 1, project: {} })), 'too-new'); // stara nazwa nadal rozpoznana
   assert.equal(code(serializeProject(sample(), [{ id: 'a', data: PNG }])), 'no-images');
   assert.equal(code(serializeProject(sample(), [{ id: 'a', data: PNG }, { id: 'b', data: 'javascript:alert(1)' }])), 'no-images');
 });

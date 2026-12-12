@@ -6,7 +6,7 @@
 */
 'use strict';
 const VERSION = '1.2.0';
-const APP = 'owngif-app-' + VERSION;
+const APP = 'loopkit-app-' + VERSION;
 
 const CORE = [
   './', 'index.html', 'style.css', 'app.js', 'i18n.js', 'worker.js', 'manifest.webmanifest', 'logo.svg',
@@ -27,7 +27,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('owngif-') && k !== APP) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('loopkit-') && k !== APP) await caches.delete(k);
     await self.clients.claim();
   })());
 });

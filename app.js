@@ -22,8 +22,8 @@ import { EN, M } from './i18n.js';
 let LANG = (() => {
   try {
     const u = new URLSearchParams(location.search).get('lang');
-    if (u === 'pl' || u === 'en') { localStorage.setItem('owngif-lang', u); return u; }
-    return localStorage.getItem('owngif-lang') || (/^pl/i.test(navigator.language || '') ? 'pl' : 'en');
+    if (u === 'pl' || u === 'en') { localStorage.setItem('loopkit-lang', u); return u; }
+    return localStorage.getItem('loopkit-lang') || (/^pl/i.test(navigator.language || '') ? 'pl' : 'en');
   } catch (e) { return 'pl'; }
 })();
 const L = () => (LANG === 'en' ? 1 : 0);
@@ -1412,7 +1412,7 @@ function applyLang() {
 $$('.lang a').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
   LANG = a.dataset.l;
-  try { localStorage.setItem('owngif-lang', LANG); } catch (err) { /* tryb prywatny */ }
+  try { localStorage.setItem('loopkit-lang', LANG); } catch (err) { /* tryb prywatny */ }
   const u = new URL(location.href);
   u.searchParams.set('lang', LANG);
   history.replaceState(null, '', u);
