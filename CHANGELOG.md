@@ -5,7 +5,7 @@ Wszystkie istotne zmiany w tym projekcie. Format: [Keep a Changelog](https://kee
 ## [1.2.0] - 2026-12-12
 
 ### Zmienione
-- Zmiana nazwy z OwnGIF na LoopKit. Nowy adres strony: https://grayekk.github.io/loopkit/ (repozytorium: github.com/Grayekk/loopkit). Zapisane ustawienia i ostatni projekt zostają, a pliki projektów `.owngif.json` nadal się wczytują (nowe zapisują się jako `.loopkit.json`).
+- Nowa nazwa: LoopKit. Nowy adres strony: https://grayekk.github.io/loopkit/. Pliki projektów zapisują się jako `.loopkit.json`.
 
 ## [1.1.0] - 2026-12-04
 
@@ -76,7 +76,7 @@ Wszystkie istotne zmiany w tym projekcie. Format: [Keep a Changelog](https://kee
   - Klatki PNG w ZIP.
   - Kopiowanie i udostępnianie (Web Share).
 - Pokaz slajdów z kilku obrazków: przejścia (cięcie, przenikanie, przesunięcie) i czas na slajd.
-- Projekty `.owngif.json` (ustawienia razem z obrazkami). Ostatni projekt jest zapamiętany w IndexedDB.
+- Projekty `.loopkit.json` (ustawienia razem z obrazkami). Ostatni projekt jest zapamiętany w IndexedDB.
 - Interfejs po polsku i angielsku.
 - Jasny i ciemny motyw.
 - Dostępność: pełna obsługa z klawiatury, opisy dla czytników ekranu, `prefers-reduced-motion`.

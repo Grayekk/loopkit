@@ -4,8 +4,6 @@
 
 <h1 align="center">LoopKit – animowany GIF z obrazka, bez znaku wodnego</h1>
 
-<p align="center"><i>Wcześniej znane jako OwnGIF · Formerly known as OwnGIF</i></p>
-
 <p align="center">
   <a href="https://grayekk.github.io/loopkit/?lang=pl"><b>🇵🇱 Otwórz po polsku</b></a>
   &nbsp;·&nbsp;
