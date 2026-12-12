@@ -208,7 +208,7 @@ test('napisy: górny i dolny jak w memach, wielkie litery z polskimi znakami, do
   assert.equal(items[0].anchor, 'top'); assert.ok(items[0].y < 10);
   assert.equal(items[1].anchor, 'bottom'); assert.ok(items[1].y > 118);
   assert.deepEqual([items[2].x, items[2].y], [32, 96]);
-  assert.ok(items[0].lw > 0 && items[0].family === 'OwnGIF Anton');
+  assert.ok(items[0].lw > 0 && items[0].family === 'LoopKit Anton');
   p.text.upper = false;
   assert.equal(E.textItems(p, 0, L)[1].str, 'dół');
 });

@@ -1,5 +1,5 @@
 // Tworzy ikony (PNG 180/192/512 + maskowalna), obraz do udostępniania og.png 1200×630 i animacje do README (docs/*.gif).
-// Animacje robi sam OwnGIF w przeglądarce (te same funkcje co przycisk „Pobierz”) z własnych grafik rysowanych kodem.
+// Animacje robi sam LoopKit w przeglądarce (te same funkcje co przycisk „Pobierz”) z własnych grafik rysowanych kodem.
 // Użycie: npm run assets  (pliki są w repozytorium – wystarczy po zmianie logo lub efektów)
 import { chromium } from 'playwright-core';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -33,15 +33,15 @@ await shot(512, 512, '<div style="width:512px;height:512px;background:#ff4fa3;di
 
 const { server, url } = await serve();
 try {
-  // og.png – z przykładowymi grafikami OwnGIF (lib/samples.js) i czcionką aplikacji
+  // og.png – z przykładowymi grafikami LoopKit (lib/samples.js) i czcionką aplikacji
   const og = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, serviceWorkers: 'block' });
   await og.goto(url + '?lang=pl');
   await og.evaluate(async logo => {
     const { SAMPLES, drawSample } = await import('./lib/samples.js');
     document.head.querySelectorAll('link[rel=stylesheet]').forEach(l => l.remove());
     await document.fonts.ready;
-    document.body.innerHTML = `<div id="og" style="position:fixed;inset:0;width:1200px;height:630px;box-sizing:border-box;padding:64px 76px;background:linear-gradient(135deg,#fff5fa 0%,#ffd9ec 100%);font-family:'OwnGIF Inter','Segoe UI',system-ui,sans-serif;font-weight:800;color:#2a0716;display:flex;flex-direction:column;justify-content:space-between">
-      <div style="display:flex;align-items:center;gap:24px"><img src="${logo}" width="112" height="112"><span style="font-size:74px;letter-spacing:-1px">OwnGIF</span></div>
+    document.body.innerHTML = `<div id="og" style="position:fixed;inset:0;width:1200px;height:630px;box-sizing:border-box;padding:64px 76px;background:linear-gradient(135deg,#fff5fa 0%,#ffd9ec 100%);font-family:'LoopKit Inter','Segoe UI',system-ui,sans-serif;font-weight:800;color:#2a0716;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:24px"><img src="${logo}" width="112" height="112"><span style="font-size:74px;letter-spacing:-1px">LoopKit</span></div>
       <div style="font-size:54px;line-height:1.1;letter-spacing:-.5px">Animowany GIF z obrazka<br>– bez znaku wodnego</div>
       <div style="font-size:27px;font-weight:600;color:#5c3149;font-family:'Segoe UI',system-ui,sans-serif">Emotki Discord i Twitch · napisy · MP4 · w 100% w przeglądarce</div>
       <div id="smp" style="position:absolute;right:56px;top:60px;display:grid;grid-template-columns:repeat(2,170px);gap:22px"></div>
@@ -60,10 +60,10 @@ try {
   console.log('og.png');
   await og.close();
 
-  // animacje do README – zrobione przez OwnGIF
+  // animacje do README – zrobione przez LoopKit
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
   await page.goto(url + '?lang=pl&nosw');
-  await page.waitForFunction(() => window.OwnGIF);
+  await page.waitForFunction(() => window.LoopKit);
   const DEMOS = [
     ['smile', 'emote-bounce', 'demo-podskok.gif', {}],
     ['star', 'spin', 'demo-obrot.gif', {}],
@@ -74,7 +74,7 @@ try {
   ];
   for (const [sample, preset, file, patch] of DEMOS) {
     const b64 = await page.evaluate(async ({ sample, preset, patch }) => {
-      const G = window.OwnGIF;
+      const G = window.LoopKit;
       const { drawSample } = await import('./lib/samples.js');
       const { presetEffects } = await import('./lib/presets.js');
       const c = document.createElement('canvas');
@@ -99,7 +99,7 @@ try {
     console.log('docs/' + file);
   }
   // zrzut ekranu kreatora
-  await page.evaluate(() => { window.OwnGIF.S.playing = false; });
+  await page.evaluate(() => { window.LoopKit.S.playing = false; });
   await page.screenshot({ path: join(ROOT, 'docs', 'zrzut.png') });
   console.log('docs/zrzut.png');
 } finally {

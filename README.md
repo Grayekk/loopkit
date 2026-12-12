@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="icons/icon-192.png" width="120" alt="OwnGIF">
+  <img src="icons/icon-192.png" width="120" alt="LoopKit">
 </p>
 
-<h1 align="center">OwnGIF – animowany GIF z obrazka, bez znaku wodnego</h1>
+<h1 align="center">LoopKit – animowany GIF z obrazka, bez znaku wodnego</h1>
+
+<p align="center"><i>Wcześniej znane jako OwnGIF · Formerly known as OwnGIF</i></p>
 
 <p align="center">
   <a href="https://grayekk.github.io/owngif/?lang=pl"><b>🇵🇱 Otwórz po polsku</b></a>
@@ -20,7 +22,7 @@
   <img src="docs/demo-disco.gif" width="120" alt="Kula disco">
   <img src="docs/demo-napis.gif" width="120" alt="Buźka z napisem z polskimi znakami">
 </p>
-<p align="center"><sub>Wszystkie animacje powyżej zrobił OwnGIF z grafik narysowanych kodem (<code>npm run assets</code>).</sub></p>
+<p align="center"><sub>Wszystkie animacje powyżej zrobił LoopKit z grafik narysowanych kodem (<code>npm run assets</code>).</sub></p>
 
 ---
 
@@ -29,7 +31,7 @@
 Darmowy kreator animowanych GIF-ów z jednego obrazka albo kilku. Działa **w 100% w Twojej przeglądarce**.
 Wrzucasz obrazek, wybierasz ruch, np. obrót, podskok, drżenie albo tęczę, i pobierasz gotową emotkę na Discorda albo Twitcha. Nie ma znaku wodnego ani konta, a obrazek nie opuszcza urządzenia.
 
-<p align="center"><img src="docs/zrzut.png" width="760" alt="OwnGIF na komputerze"></p>
+<p align="center"><img src="docs/zrzut.png" width="760" alt="LoopKit na komputerze"></p>
 
 ### Co potrafi
 
@@ -48,7 +50,7 @@ Wrzucasz obrazek, wybierasz ruch, np. obrót, podskok, drżenie albo tęczę, i 
 | **Waga pliku** | Licznik wagi z limitem profilu. „Dopasuj do limitu” wyszukiwaniem binarnym zmniejsza kolejno liczbę kolorów, FPS, długość i rozmiar, a potem pokazuje, co zmienił. |
 | **Zapis** | GIF, MP4 (WebCodecs), WebM albo klatki PNG w ZIP. Wynik możesz skopiować, udostępnić (Web Share) albo zapisać z nazwą typu `kot-podskok.gif`. Kodowanie działa w Web Workerze, z paskiem postępu i przyciskiem Anuluj. |
 | **Pokaz slajdów** | Kilka obrazków z przejściem (cięcie, przenikanie, przesunięcie), czasem na slajd i kolejnością ustawianą przeciąganiem. |
-| **Projekty** | Zapis i odczyt `.owngif.json` (ustawienia razem z obrazkami). Ostatni projekt wraca po odświeżeniu strony (IndexedDB). |
+| **Projekty** | Zapis i odczyt `.loopkit.json` (ustawienia razem z obrazkami). Ostatni projekt wraca po odświeżeniu strony (IndexedDB). |
 
 ### Efekty
 
@@ -64,7 +66,7 @@ Strona nie łączy się z żadnym innym adresem, a pilnuje tego polityka bezpiec
 ### Bez internetu i na telefonie jak aplikacja
 
 Na telefonie podgląd zostaje u góry ekranu, a suwaki są większe.
-Wybierz **Dodaj do ekranu głównego** (Safari: przycisk Udostępnij, Chrome: menu ⋮). OwnGIF uruchomi się jak aplikacja i **działa w trybie samolotowym**, bo Service Worker trzyma całą aplikację w pamięci.
+Wybierz **Dodaj do ekranu głównego** (Safari: przycisk Udostępnij, Chrome: menu ⋮). LoopKit uruchomi się jak aplikacja i **działa w trybie samolotowym**, bo Service Worker trzyma całą aplikację w pamięci.
 
 ### Uczciwie: ograniczenia
 
@@ -92,7 +94,7 @@ A free animated GIF maker that turns one image or several into a GIF and runs **
   - Avatar, chat GIF and Story/TikTok MP4.
 - **File size counter** with **Fit to limit**: a binary search over colours → fps → duration → size.
 - **Export** to GIF (Web Worker), MP4 (WebCodecs), WebM or PNG frames in a ZIP. You can also copy and share (Web Share).
-- **Slideshow** with transitions, and **projects** saved as `.owngif.json` with the last one autosaved in IndexedDB.
+- **Slideshow** with transitions, and **projects** saved as `.loopkit.json` with the last one autosaved in IndexedDB.
 - **Offline & installable** via *Add to Home Screen*, with a Polish/English UI, full keyboard support and `prefers-reduced-motion`.
 
 ---
@@ -121,7 +123,7 @@ npm install        # tylko narzędzia (gifenc, muxery, JSZip, playwright-core)
 npm test           # node --test: silnik, płynność pętli każdego efektu, prawdziwe GIF-y, profile, projekty (wyniki w test/output/)
 npm run check      # node --check wszystkich plików JS
 npm run smoke      # test w przeglądarce (Chrome/Edge z systemu): od wrzucenia obrazka po MP4, offline i telefon
-npm run assets     # ikony, og.png i animacje do README (docs/) – robi je sam OwnGIF
+npm run assets     # ikony, og.png i animacje do README (docs/) – robi je sam LoopKit
 npm run vendor     # odtworzenie vendor/ z npm i czcionek OFL (z sumami kontrolnymi)
 npm run serve      # lokalny podgląd na http://localhost:8080
 ```

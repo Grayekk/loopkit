@@ -1,4 +1,4 @@
-/* OwnGIF – wygląd spójny z OwnPDF i grayekk.github.io (systemowa czcionka, zaokrąglone karty), akcent #ff4fa3.
+/* LoopKit – wygląd spójny z OwnPDF i grayekk.github.io (systemowa czcionka, zaokrąglone karty), akcent #ff4fa3.
    #ff4fa3 = kolor marki (logo, paski, tła przycisków z ciemnym tekstem). Tekst i linki: #b3125f / #ff8cc6 – kontrast WCAG AA. */
 :root{
   --bg:#faf6f8;--surface:#fff;--surface-2:#f7f0f4;--line:#eadde4;--text:#1d1218;--muted:#62545c;

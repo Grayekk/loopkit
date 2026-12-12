@@ -1,4 +1,4 @@
-// Projekty (.owngif.json) i pomocnicze funkcje wideo.
+// Projekty (.loopkit.json) i pomocnicze funkcje wideo.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeProject, serializeProject, parseProject, PROJECT_VERSION } from '../lib/project.js';
@@ -47,8 +47,9 @@ test('projekt: normalizacja przycina złe wartości i pomija nieznane efekty', (
 test('projekt: błędne pliki dają czytelne kody błędów', () => {
   const code = s => { try { parseProject(s); return 'ok'; } catch (e) { return e.code; } };
   assert.equal(code('to nie json'), 'not-json');
-  assert.equal(code('{"app":"Inna","project":{}}'), 'not-owngif');
-  assert.equal(code(JSON.stringify({ app: 'OwnGIF', version: PROJECT_VERSION + 1, project: {} })), 'too-new');
+  assert.equal(code('{"app":"Inna","project":{}}'), 'not-project');
+  assert.equal(code(JSON.stringify({ app: 'LoopKit', version: PROJECT_VERSION + 1, project: {} })), 'too-new');
+  assert.equal(code(JSON.stringify({ app: 'OwnGIF', version: PROJECT_VERSION + 1, project: {} })), 'too-new'); // stara nazwa nadal rozpoznana
   assert.equal(code(serializeProject(sample(), [{ id: 'a', data: PNG }])), 'no-images');
   assert.equal(code(serializeProject(sample(), [{ id: 'a', data: PNG }, { id: 'b', data: 'javascript:alert(1)' }])), 'no-images');
 });

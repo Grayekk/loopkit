@@ -114,7 +114,7 @@ try {
   await page.fill('#tx-bottom', 'ŹDŹBŁO');
   await page.waitForTimeout(300);
   ok(await pvPixels(page) > before, 'napis górny i dolny w podglądzie');
-  ok(await page.evaluate(() => document.fonts.check('40px "OwnGIF Anton"', 'ąćęłńóśźż')), 'czcionka Anton z polskimi znakami załadowana');
+  ok(await page.evaluate(() => document.fonts.check('40px "LoopKit Anton"', 'ąćęłńóśźż')), 'czcionka Anton z polskimi znakami załadowana');
   await page.selectOption('#tx-anim', 'shake');
 
   // kadr i tło
@@ -168,7 +168,7 @@ try {
   await page.click('#tab-size');
   ok((await page.textContent('#warns')).includes('3 razy na sekundę'), 'ostrzeżenie o miganiu (Twitch)');
   await page.locator('#layers .layer:last-child [data-rm]').click({ force: true }).catch(() => {});
-  await page.evaluate(() => { const S = window.OwnGIF.S; S.P.effects = S.P.effects.filter(e => e.type !== 'blink'); window.OwnGIF.renderLayers(); window.OwnGIF.changed(); });
+  await page.evaluate(() => { const S = window.LoopKit.S; S.P.effects = S.P.effects.filter(e => e.type !== 'blink'); window.LoopKit.renderLayers(); window.LoopKit.changed(); });
   await page.click('#tab-save');
   const zipDl = await download(page, '#pack');
   const zip = await JSZip.loadAsync(zipDl.bytes);
@@ -184,7 +184,7 @@ try {
   // ciężka emotka Discorda → „Dopasuj do limitu”
   await page.click('#tab-size');
   await page.click('[data-profile="discord"]');
-  await page.evaluate(() => { const S = window.OwnGIF.S; S.P.out.fps = 50; S.P.out.dur = 4; S.P.out.dither = true; S.P.bg.type = 'blur'; window.OwnGIF.changed(); });
+  await page.evaluate(() => { const S = window.LoopKit.S; S.P.out.fps = 50; S.P.out.dur = 4; S.P.out.dither = true; S.P.bg.type = 'blur'; window.LoopKit.changed(); });
   await page.click('#tab-fx'); await page.click('[data-preset="rainbow"]'); await page.click('#tab-size');
   await page.waitForSelector('#fit:not([hidden])', { timeout: 60000 });
   ok(true, 'ponad limit: pojawia się „Dopasuj do limitu”');
@@ -218,23 +218,23 @@ try {
   await writeFile(fPhoto, H.encodePng(H.photo(240, 160)));
   await p5.setInputFiles('#file', [fJpeg, fSmiley, fPhoto]);
   await p5.waitForSelector('#stage:not([hidden])');
-  const imgs = await p5.evaluate(() => window.OwnGIF.S.P.images.map(i => [i.w, i.h]));
+  const imgs = await p5.evaluate(() => window.LoopKit.S.P.images.map(i => [i.w, i.h]));
   ok(imgs.length === 3, 'trzy obrazki naraz → pokaz slajdów');
   ok(imgs[0][0] === 100 && imgs[0][1] === 200, 'EXIF: zdjęcie obrócone (' + imgs[0].join(' × ') + ')');
   ok(await p5.locator('#imgs li[data-i]').count() === 3 && await p5.locator('#slides-opts').isVisible(), 'pasek obrazków i ustawienia slajdów');
   await p5.locator('#imgs li[data-i="0"]').focus();
   await p5.keyboard.press('ArrowRight');
-  ok((await p5.evaluate(() => window.OwnGIF.S.P.images.map(i => i.name)))[1] === 'zdjęcie-telefon.jpg', 'kolejność slajdów strzałką');
+  ok((await p5.evaluate(() => window.LoopKit.S.P.images.map(i => i.name)))[1] === 'zdjęcie-telefon.jpg', 'kolejność slajdów strzałką');
   // usuwanie obrazka myszą (przycisk × na miniaturze) i ponowne dodanie
   await p5.click('#imgs li[data-i="2"] [data-rm-img]');
-  ok(await p5.evaluate(() => window.OwnGIF.S.P.images.length) === 2, 'przycisk × usuwa obrazek');
+  ok(await p5.evaluate(() => window.LoopKit.S.P.images.length) === 2, 'przycisk × usuwa obrazek');
   await p5.setInputFiles('#file', [fJpeg, fSmiley, fPhoto]);
-  await p5.waitForFunction(() => window.OwnGIF.S.P.images.length === 3);
+  await p5.waitForFunction(() => window.LoopKit.S.P.images.length === 3);
   await p5.locator('#imgs li[data-i="0"]').focus();
   await p5.keyboard.press('ArrowRight');
   await p5.click('#sl-trans input[value="slide"]', { force: true });
   await p5.locator('#sl-per').fill('1');
-  ok(await p5.evaluate(() => window.OwnGIF.E.loopDuration(window.OwnGIF.S.P)) === 3, 'pętla = 3 slajdy × 1 s');
+  ok(await p5.evaluate(() => window.LoopKit.E.loopDuration(window.LoopKit.S.P)) === 3, 'pętla = 3 slajdy × 1 s');
   await p5.click('#tab-size');
   ok(await p5.locator('#o-dur-sl').isVisible() && !(await p5.locator('#o-dur-f').isVisible()), 'długość pokazu z czasu na slajd');
   await p5.click('#tab-save');
@@ -245,17 +245,17 @@ try {
   // „Jak obrazek” i proporcje podglądu
   await p5.click('#tab-size');
   await p5.click('#o-orig');
-  const L1 = await p5.evaluate(() => [window.OwnGIF.S.L.W, window.OwnGIF.S.L.H, window.OwnGIF.S.P.frame.aspect]);
+  const L1 = await p5.evaluate(() => [window.LoopKit.S.L.W, window.LoopKit.S.L.H, window.LoopKit.S.P.frame.aspect]);
   ok(L1[2] === 'auto' && Math.max(L1[0], L1[1]) === 200, '„Jak obrazek”: ' + L1[0] + ' × ' + L1[1]);
-  await p5.evaluate(() => { window.OwnGIF.S.P.frame.aspect = '9:16'; window.OwnGIF.S.P.out.size = 1280; window.OwnGIF.changed(); });
+  await p5.evaluate(() => { window.LoopKit.S.P.frame.aspect = '9:16'; window.LoopKit.S.P.out.size = 1280; window.LoopKit.changed(); });
   const box = await p5.locator('#pv').boundingBox();
   ok(Math.abs(box.width / box.height - 9 / 16) < 0.02, 'podgląd 9:16 bez zniekształceń (' + Math.round(box.width) + ' × ' + Math.round(box.height) + ')');
-  await p5.evaluate(() => { window.OwnGIF.S.P.frame.aspect = '1:1'; window.OwnGIF.S.P.out.size = 128; window.OwnGIF.changed(); });
+  await p5.evaluate(() => { window.LoopKit.S.P.frame.aspect = '1:1'; window.LoopKit.S.P.out.size = 128; window.LoopKit.changed(); });
   await p5.click('#tab-save');
 
   // formaty
-  await p5.evaluate(() => window.OwnGIF.fmtReady);
-  const fo = await p5.evaluate(() => window.OwnGIF.fmtOk);
+  await p5.evaluate(() => window.LoopKit.fmtReady);
+  const fo = await p5.evaluate(() => window.LoopKit.fmtOk);
   ok(await p5.locator('#fmt-mp4').isVisible() === fo.mp4, 'MP4 ' + (fo.mp4 ? 'dostępne' : 'ukryte – brak WebCodecs/H.264'));
   if (fo.mp4) {
     await p5.click('#fmt input[value="mp4"]', { force: true });
@@ -283,9 +283,9 @@ try {
 
   // projekt: zapis → nowy → wczytanie
   const proj = await download(p5, '#proj-save');
-  ok(/\.owngif\.json$/.test(proj.name), 'plik projektu: ' + proj.name);
+  ok(/\.loopkit\.json$/.test(proj.name), 'plik projektu: ' + proj.name);
   const pj = JSON.parse(proj.bytes.toString('utf8'));
-  ok(pj.app === 'OwnGIF' && pj.images.length === 3 && pj.project.slides.transition === 'slide', 'projekt zawiera ustawienia i 3 obrazki');
+  ok(pj.app === 'LoopKit' && pj.images.length === 3 && pj.project.slides.transition === 'slide', 'projekt zawiera ustawienia i 3 obrazki');
   await writeFile(join(FIX, proj.name), proj.bytes);
   p5.once('dialog', d => d.accept());
   await p5.click('#proj-new');
@@ -293,14 +293,14 @@ try {
   await p5.click('#tab-save').catch(() => {});
   await p5.setInputFiles('#file', join(FIX, proj.name));
   await p5.waitForSelector('#stage:not([hidden])');
-  const back = await p5.evaluate(() => ({ n: window.OwnGIF.S.P.images.length, tr: window.OwnGIF.S.P.slides.transition, per: window.OwnGIF.S.P.slides.per }));
+  const back = await p5.evaluate(() => ({ n: window.LoopKit.S.P.images.length, tr: window.LoopKit.S.P.slides.transition, per: window.LoopKit.S.P.slides.per }));
   ok(back.n === 3 && back.tr === 'slide' && back.per === 1, 'projekt wczytany z pliku');
   // ostatni projekt z IndexedDB po odświeżeniu
-  await p5.evaluate(() => { window.OwnGIF.S.P.slides.per = 1.2; window.OwnGIF.changed(); });
+  await p5.evaluate(() => { window.LoopKit.S.P.slides.per = 1.2; window.LoopKit.changed(); });
   await p5.waitForTimeout(2500);
   await p5.reload();
   await p5.waitForSelector('#stage:not([hidden])', { timeout: 15000 });
-  const rest = await p5.evaluate(() => ({ n: window.OwnGIF.S.P.images.length, per: window.OwnGIF.S.P.slides.per }));
+  const rest = await p5.evaluate(() => ({ n: window.LoopKit.S.P.images.length, per: window.LoopKit.S.P.slides.per }));
   ok(rest.n === 3 && rest.per === 1.2, 'po odświeżeniu: przywrócony ostatni projekt');
   ok((await p5.textContent('#notices')).includes('Przywróciliśmy'), 'informacja o przywróceniu');
   await p5.click('#start-over');
@@ -318,12 +318,12 @@ try {
   await lp.goto(url + '?preset=spin');
   await lp.setInputFiles('#file', fSmiley);
   await lp.waitForSelector('#stage:not([hidden])');
-  ok(await lp.evaluate(() => window.OwnGIF.S.P.effects.some(e => e.type === 'rotate')), '?preset=spin – zestaw „Wirujący”');
+  ok(await lp.evaluate(() => window.LoopKit.S.P.effects.some(e => e.type === 'rotate')), '?preset=spin – zestaw „Wirujący”');
   const rm = await newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   await rm.goto(url + '?lang=pl');
   await rm.setInputFiles('#file', fSmiley);
   await rm.waitForSelector('#stage:not([hidden])');
-  ok(await rm.evaluate(() => window.OwnGIF.S.playing === false), 'prefers-reduced-motion: podgląd zatrzymany na starcie');
+  ok(await rm.evaluate(() => window.LoopKit.S.playing === false), 'prefers-reduced-motion: podgląd zatrzymany na starcie');
   const mob = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   await mob.goto(url + '?lang=pl');
   await mob.setInputFiles('#file', fSmiley);

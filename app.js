@@ -1,5 +1,5 @@
 /*
-  OwnGIF – app.js: interfejs kreatora.
+  LoopKit – app.js: interfejs kreatora.
   Obrazek: dysk / przeciągnięcie / schowek → canvas roboczy (maks. 1024 px, obrót według EXIF) → podgląd na żywo
   (lib/render.js) → GIF kodowany w Web Workerze (worker.js). Żadnych zapytań sieciowych z plikami użytkownika.
 */
@@ -710,7 +710,7 @@ function updateSaveInfo() {
 function updateName() {
   const img = S.P.images[0];
   const f = effFormat();
-  $('o-name').value = outName(img ? img.name : 'owngif', S.P.effects, f === 'png' ? 'zip' : f, LANG);
+  $('o-name').value = outName(img ? img.name : 'loopkit', S.P.effects, f === 'png' ? 'zip' : f, LANG);
 }
 $('o-name').addEventListener('input', () => { S.nameEdited = !!$('o-name').value.trim(); });
 $('o-size').addEventListener('change', e => {
@@ -1292,7 +1292,7 @@ $('share').onclick = async () => {
   catch (e) { if (e.name !== 'AbortError') { saveBlob(r.blob, name); toast(t('shareFail')); } }
 };
 
-// ============================================================ Projekty: plik .owngif.json i ostatni projekt w IndexedDB
+// ============================================================ Projekty: plik .loopkit.json i ostatni projekt w IndexedDB
 function hasAlpha(canvas) {
   const d = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
   for (let i = 3; i < d.length; i += 4) if (d[i] < 255) return true;
@@ -1325,7 +1325,7 @@ async function loadProjectFile(file) {
 export { loadProjectFile };
 $('proj-save').onclick = () => {
   if (!S.P.images.length) return;
-  const name = fixName($('o-name').value, 'gif').replace(/\.gif$/, '') + '.owngif.json';
+  const name = fixName($('o-name').value, 'gif').replace(/\.gif$/, '') + '.loopkit.json';
   saveBlob(new Blob([serializeProject(S.P, imageData())], { type: 'application/json' }), name);
   toast(t('projSaved', { name }));
 };
@@ -1444,4 +1444,4 @@ if ('serviceWorker' in navigator && window.isSecureContext && !/[?&]nosw/.test(
 }
 
 // Dostęp dla testów w przeglądarce (tools/smoke.mjs) i dla kolejnych modułów.
-window.OwnGIF = { S, E, t, addFiles, changed, encodeGif, renderLayers, addEffect, applyPreset, renderImages, loadProjectFile, newProject, fmtOk, fmtReady, lang: () => LANG };
+window.LoopKit = { S, E, t, addFiles, changed, encodeGif, renderLayers, addEffect, applyPreset, renderImages, loadProjectFile, newProject, fmtOk, fmtReady, lang: () => LANG };

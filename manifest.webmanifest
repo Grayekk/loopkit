@@ -1,6 +1,6 @@
 {
-  "name": "OwnGIF – kreator animowanych GIF-ów",
-  "short_name": "OwnGIF",
+  "name": "LoopKit – kreator animowanych GIF-ów",
+  "short_name": "LoopKit",
   "description": "Animowany GIF z obrazka: emotki na Discorda i Twitcha, napisy, MP4. Bez znaku wodnego, w 100% lokalnie.",
   "lang": "pl",
   "start_url": "./",

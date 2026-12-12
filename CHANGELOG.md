@@ -2,6 +2,11 @@
 
 Wszystkie istotne zmiany w tym projekcie. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [Semantic Versioning](https://semver.org/lang/pl/).
 
+## [1.2.0] - 2026-12-12
+
+### Zmienione
+- Zmiana nazwy z OwnGIF na LoopKit. Adres strony, zapisane ustawienia i ostatni projekt zostają bez zmian, a pliki projektów `.owngif.json` nadal się wczytują (nowe zapisują się jako `.loopkit.json`).
+
 ## [1.1.0] - 2026-12-04
 
 ### Dodane
@@ -85,6 +90,7 @@ Wszystkie istotne zmiany w tym projekcie. Format: [Keep a Changelog](https://kee
   - `node --test`: silnik, płynność pętli, prawdziwe GIF-y, profile, projekty.
   - Testy w przeglądarce (Playwright).
 
+[1.2.0]: https://github.com/Grayekk/owngif/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Grayekk/owngif/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/Grayekk/owngif/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/Grayekk/owngif/compare/v1.0.0...v1.0.1

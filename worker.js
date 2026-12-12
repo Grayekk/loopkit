@@ -1,5 +1,5 @@
 /*
-  OwnGIF – worker.js (moduł): kodowanie GIF w tle, żeby strona się nie zawieszała.
+  LoopKit – worker.js (moduł): kodowanie GIF w tle, żeby strona się nie zawieszała.
   Gdy przeglądarka ma OffscreenCanvas, Worker sam rysuje klatki (lib/render.js – ten sam kod co podgląd).
   Bez niego klatki rysuje strona, a tutaj trafiają tylko do kodera (komunikaty enc-*).
   Pliki użytkownika nie opuszczają przeglądarki – Worker nie wykonuje żadnych zapytań sieciowych poza czcionkami aplikacji.

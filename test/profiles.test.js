@@ -91,11 +91,11 @@ test('nazwy plików: obrazek + efekt, bez polskich znaków, z poprawnym rozszerz
   assert.equal(outName('kot.png', [makeEffect('rotate', null, 1)], 'gif', 'en'), 'kot-spin.gif');
   const off = makeEffect('rainbow', null, 1); off.on = false;
   assert.equal(outName('Łódź.jpg', [off, makeEffect('rage', null, 2)], 'mp4', 'pl'), 'lodz-rage.mp4');
-  assert.equal(outName('kot.png', [], 'gif', 'pl'), 'kot-owngif.gif');
-  assert.equal(outName('', [], 'gif', 'pl'), 'owngif.gif');
+  assert.equal(outName('kot.png', [], 'gif', 'pl'), 'kot-loopkit.gif');
+  assert.equal(outName('', [], 'gif', 'pl'), 'loopkit.gif');
   assert.equal(outName('kot.png', [makeEffect('bounce', null, 1)], 'gif', 'pl', 56), 'kot-podskok-56.gif');
   assert.equal(fixName('moja: emotka?.png', 'gif'), 'moja- emotka-.gif');
-  assert.equal(fixName('   ', 'webm'), 'owngif.webm');
+  assert.equal(fixName('   ', 'webm'), 'loopkit.webm');
 });
 
 test('waga pliku: KB liczone po 1024 B (jak limit Discorda), przecinek po polsku', () => {

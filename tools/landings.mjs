@@ -35,11 +35,11 @@ for (const p of PAGES) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>${esc(p.title)} | OwnGIF</title>
+<title>${esc(p.title)} | LoopKit</title>
 <meta name="description" content="${esc(p.desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="OwnGIF">
+<meta property="og:site_name" content="LoopKit">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
@@ -51,24 +51,24 @@ for (const p of PAGES) {
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="landing">
-<header class="wrap top"><a class="brand" href="../"><img src="../logo.svg" width="36" height="36" alt="">OwnGIF</a></header>
+<header class="wrap top"><a class="brand" href="../"><img src="../logo.svg" width="36" height="36" alt="">LoopKit</a></header>
 <main class="wrap land">
   <h1>${esc(p.h1)}</h1>
   <p class="lead">${esc(p.desc)}</p>
-  <p class="land-demo"><img src="../docs/${p.demo}" width="160" height="160" alt="Przykładowa animacja zrobiona w OwnGIF"></p>
-  <p><a class="btn primary big" href="../${p.q ? '?' + p.q : ''}">Otwórz OwnGIF</a></p>
+  <p class="land-demo"><img src="../docs/${p.demo}" width="160" height="160" alt="Przykładowa animacja zrobiona w LoopKit"></p>
+  <p><a class="btn primary big" href="../${p.q ? '?' + p.q : ''}">Otwórz LoopKit</a></p>
   <h2>Jak to zrobić</h2>
   <ol class="steps">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
   <h2>Dlaczego tutaj</h2>
   <ul class="checks">
     <li><b>Bez znaku wodnego i bez konta</b> – pobierasz czysty plik, bez logo w rogu.</li>
     <li><b>Obrazki nie opuszczają urządzenia</b> – animację liczy Twoja przeglądarka, nie ma serwera, na który coś by trafiło.</li>
-    <li><b>Działa offline</b> – na telefonie dodaj OwnGIF do ekranu głównego.</li>
+    <li><b>Działa offline</b> – na telefonie dodaj LoopKit do ekranu głównego.</li>
   </ul>
   <h2>Zobacz też</h2>
   <ul class="others">${others}</ul>
 </main>
-<footer><div class="wrap"><span>OwnGIF · darmowy i otwarty (MIT) · <a href="https://github.com/Grayekk/owngif">kod źródłowy</a></span><span><a href="../?lang=en">English version</a></span></div></footer>
+<footer><div class="wrap"><span>LoopKit · darmowy i otwarty (MIT) · <a href="https://github.com/Grayekk/owngif">kod źródłowy</a></span><span><a href="../?lang=en">English version</a></span></div></footer>
 </body>
 </html>
 `;

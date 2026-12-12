@@ -1,11 +1,11 @@
 /*
-  OwnGIF – sw.js: praca offline (także po dodaniu do ekranu głównego).
+  LoopKit – sw.js: praca offline (także po dodaniu do ekranu głównego).
   - Aplikacja i biblioteki z vendor/ trafiają do pamięci przy instalacji.
   - Strony i pliki aplikacji: najpierw sieć (świeża wersja), bez sieci – z pamięci. Biblioteki (przypięte wersje) – z pamięci.
   Obrazki użytkownika nigdy tu nie trafiają – Service Worker obsługuje wyłącznie pliki samej aplikacji.
 */
 'use strict';
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const APP = 'owngif-app-' + VERSION;
 
 const CORE = [
