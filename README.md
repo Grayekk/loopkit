@@ -7,9 +7,9 @@
 <p align="center"><i>Wcześniej znane jako OwnGIF · Formerly known as OwnGIF</i></p>
 
 <p align="center">
-  <a href="https://grayekk.github.io/owngif/?lang=pl"><b>🇵🇱 Otwórz po polsku</b></a>
+  <a href="https://grayekk.github.io/loopkit/?lang=pl"><b>🇵🇱 Otwórz po polsku</b></a>
   &nbsp;·&nbsp;
-  <a href="https://grayekk.github.io/owngif/?lang=en"><b>🇬🇧 Open in English</b></a>
+  <a href="https://grayekk.github.io/loopkit/?lang=en"><b>🇬🇧 Open in English</b></a>
 </p>
 
 <p align="center"><a href="#-polski">Polski</a> · <a href="#-english">English</a></p>

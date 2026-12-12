@@ -1,5 +1,5 @@
 {
-  "name": "owngif",
+  "name": "loopkit",
   "version": "1.2.0",
   "description": "LoopKit – darmowy kreator animowanych GIF-ów działający w 100% lokalnie w przeglądarce. Narzędzia deweloperskie i testy (nic z node_modules nie trafia na stronę – biblioteki strony są w vendor/).",
   "scripts": {

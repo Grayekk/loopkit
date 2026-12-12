@@ -5,7 +5,7 @@ import { writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ROOT } from './serve.mjs';
 
-const U = 'https://grayekk.github.io/owngif/';
+const U = 'https://grayekk.github.io/loopkit/';
 const PAGES = [
   { slug: 'emotki-discord', q: 'profile=discord', demo: 'demo-podskok.gif', title: 'Emotki na Discorda – animowane, 128 × 128, do 256 KB', h1: 'Zrób animowaną emotkę na Discorda',
     desc: 'Zamień obrazek w animowaną emotkę na Discorda: 128 × 128 px, plik do 256 KB, przezroczyste tło dopasowane do ciemnego motywu. Bez znaku wodnego i bez konta – w przeglądarce.',
@@ -68,7 +68,7 @@ for (const p of PAGES) {
   <h2>Zobacz też</h2>
   <ul class="others">${others}</ul>
 </main>
-<footer><div class="wrap"><span>LoopKit · darmowy i otwarty (MIT) · <a href="https://github.com/Grayekk/owngif">kod źródłowy</a></span><span><a href="../?lang=en">English version</a></span></div></footer>
+<footer><div class="wrap"><span>LoopKit · darmowy i otwarty (MIT) · <a href="https://github.com/Grayekk/loopkit">kod źródłowy</a></span><span><a href="../?lang=en">English version</a></span></div></footer>
 </body>
 </html>
 `;

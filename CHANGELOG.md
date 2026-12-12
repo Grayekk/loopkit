@@ -5,7 +5,7 @@ Wszystkie istotne zmiany w tym projekcie. Format: [Keep a Changelog](https://kee
 ## [1.2.0] - 2026-12-12
 
 ### Zmienione
-- Zmiana nazwy z OwnGIF na LoopKit. Adres strony, zapisane ustawienia i ostatni projekt zostają bez zmian, a pliki projektów `.owngif.json` nadal się wczytują (nowe zapisują się jako `.loopkit.json`).
+- Zmiana nazwy z OwnGIF na LoopKit. Nowy adres strony: https://grayekk.github.io/loopkit/ (repozytorium: github.com/Grayekk/loopkit). Zapisane ustawienia i ostatni projekt zostają, a pliki projektów `.owngif.json` nadal się wczytują (nowe zapisują się jako `.loopkit.json`).
 
 ## [1.1.0] - 2026-12-04
 
@@ -90,8 +90,8 @@ Wszystkie istotne zmiany w tym projekcie. Format: [Keep a Changelog](https://kee
   - `node --test`: silnik, płynność pętli, prawdziwe GIF-y, profile, projekty.
   - Testy w przeglądarce (Playwright).
 
-[1.2.0]: https://github.com/Grayekk/owngif/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/Grayekk/owngif/compare/v1.0.2...v1.1.0
-[1.0.2]: https://github.com/Grayekk/owngif/compare/v1.0.1...v1.0.2
-[1.0.1]: https://github.com/Grayekk/owngif/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/Grayekk/owngif/releases/tag/v1.0.0
+[1.2.0]: https://github.com/Grayekk/loopkit/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/Grayekk/loopkit/compare/v1.0.2...v1.1.0
+[1.0.2]: https://github.com/Grayekk/loopkit/compare/v1.0.1...v1.0.2
+[1.0.1]: https://github.com/Grayekk/loopkit/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/Grayekk/loopkit/releases/tag/v1.0.0
